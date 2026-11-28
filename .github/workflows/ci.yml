@@ -47,8 +47,19 @@ jobs:
       - name: Unit tests (lib/utils)
         run: pnpm run test:unit
 
+      # `lib/utils/env.ts` is an intentional fail-fast gate: it throws a
+      # `ConfigurationError` at module-evaluation time when a required variable
+      # is missing or still holds a `.env.example` placeholder. `.env.local` is
+      # gitignored, so CI has to inject its own configuration. `next build` only
+      # reads these values while collecting page data (no backend traffic), so
+      # build-time stand-ins that satisfy the validator are sufficient; the E2E
+      # step below injects the contract-shaped mock URL through its Playwright
+      # `webServer` env. Values must not match the placeholder patterns.
       - name: Production build
         run: pnpm build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://ci-build.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-build-dummy-anon-key
 
       - name: Install Playwright browsers
         run: pnpm exec playwright install --with-deps chromium
