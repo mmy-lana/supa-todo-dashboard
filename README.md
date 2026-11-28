@@ -148,7 +148,7 @@ PW_CHROMIUM_EXECUTABLE=/path/to/chromium pnpm run test:e2e
 | `pnpm run lint` | 0 errors, 0 warnings (ESLint 9 flat config) |
 | `pnpm run test:unit` | 65/65 Vitest tests |
 | `pnpm run test:e2e` | 16/16 Playwright tests, axe-core clean on `/login` and `/` |
-| `pnpm exec next build` | 8 routes built |
+| `pnpm exec next build` | 6 routes built: `/`, `/login`, `/register`, `/api/auth/callback`, `/icon.svg`, `/_not-found` |
 | `pnpm audit --prod` | no known vulnerabilities |
 
 The browser suite covers the auth boundary in both directions, a full create → complete → edit →
