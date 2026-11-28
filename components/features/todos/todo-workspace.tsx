@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { Plus, Tag, Trash2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -173,12 +173,9 @@ export function TodoWorkspace({
     }
   }, [refetch]);
 
-  const dismissErrors = useCallback(() => {
-    clearError();
-    clearCategoriesError();
-  }, [clearError, clearCategoriesError]);
-
-  const combinedError = error ?? categoriesError;
+  // BUG-001: task-load and category-load failures are surfaced on separate
+  // banners with distinct titles — a category error must never be presented as
+  // "Could not load your tasks" — and each surface dismisses only its own error.
 
   return (
     <DashboardShell
@@ -222,11 +219,19 @@ export function TodoWorkspace({
           <ErrorBanner tone="warning" title="Live updates unavailable" message={realtimeError} />
         ) : null}
 
-        {combinedError && todos.length > 0 ? (
+        {error && todos.length > 0 ? (
           <ErrorBanner
             title="Sync problem"
-            message={combinedError}
-            onDismiss={dismissErrors}
+            message={error}
+            onDismiss={clearError}
+          />
+        ) : null}
+
+        {categoriesError ? (
+          <ErrorBanner
+            title="Could not load your categories"
+            message={categoriesError}
+            onDismiss={clearCategoriesError}
           />
         ) : null}
 
@@ -254,10 +259,10 @@ export function TodoWorkspace({
           totalCount={todos.length}
           filters={filters}
           isLoading={isLoading}
-          error={combinedError}
+          error={error}
           onRetry={() => void handleRetry()}
           isRetrying={isRefreshing}
-          onDismissError={dismissErrors}
+          onDismissError={clearError}
           onResetFilters={handleResetFilters}
           onToggleTodo={(todoId, currentStatus) => void toggleTodo(todoId, currentStatus)}
           onOpenDetails={setSelectedTodoId}
@@ -370,7 +375,7 @@ export function TodoWorkspace({
                       variant="ghost"
                       size="icon"
                       onClick={() => deleteCategory(cat.id)}
-                      className="size-8 text-muted-foreground hover:text-red-600"
+                      className="size-8 text-muted-foreground hover:text-danger-600"
                       aria-label={`Delete ${cat.name}`}
                     >
                       <Trash2 className="size-4" aria-hidden="true" />

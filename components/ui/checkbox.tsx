@@ -116,7 +116,7 @@ export function Checkbox({
             "peer-checked:[&_[data-icon='check']]:opacity-100 peer-indeterminate:[&_[data-icon='minus']]:opacity-100",
             'peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background',
             'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
-            invalid && !rest.checked && 'border-red-500 peer-focus-visible:ring-red-500/40'
+            invalid && !rest.checked && 'border-danger-500 peer-focus-visible:ring-danger-500/40'
           )}
         >
           <span className="relative block size-4">
@@ -135,7 +135,7 @@ export function Checkbox({
         {hasVisibleLabel ? <span className="min-w-0 text-sm text-foreground">{label}</span> : null}
       </label>
       {errorMessage ? (
-        <p id={errorId} role="alert" className="text-sm font-medium text-red-600">
+        <p id={errorId} role="alert" className="text-sm font-medium text-danger-600">
           {errorMessage}
         </p>
       ) : null}

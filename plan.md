@@ -76,6 +76,8 @@ create policy "todos_update_own" on public.todos for update using (auth.uid() = 
 create policy "todos_delete_own" on public.todos for delete using (auth.uid() = user_id);
 
 -- Trigger Function: Auto-populate Profile on Auth User Signup
+-- (SEC-002: search_path is pinned on this SECURITY DEFINER function to block
+-- object-shadowing attacks; every reference inside is schema-qualified.)
 create or replace function public.handle_new_user()
 returns trigger as $$
 begin
@@ -88,7 +90,7 @@ begin
   );
   return new;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = '';
 
 create trigger on_auth_user_created
   after insert on auth.users
@@ -101,7 +103,7 @@ begin
   new.updated_at = timezone('utc'::text, now());
   return new;
 end;
-$$ language plpgsql;
+$$ language plpgsql set search_path = '';
 
 create trigger on_todos_updated_at before update on public.todos for each row execute procedure public.handle_updated_at();
 create trigger on_profiles_updated_at before update on public.profiles for each row execute procedure public.handle_updated_at();
@@ -117,7 +119,7 @@ begin
   end if;
   return new;
 end;
-$$ language plpgsql;
+$$ language plpgsql set search_path = '';
 
 create trigger on_todos_completion
   before insert or update of is_completed on public.todos
@@ -134,7 +136,7 @@ begin
   end if;
   return new;
 end;
-$$ language plpgsql;
+$$ language plpgsql set search_path = '';
 
 create trigger on_todos_auto_position
   before insert on public.todos

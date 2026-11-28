@@ -93,6 +93,12 @@ export function getErrorMessage(
     return formatZodError(error);
   }
 
+  // UI-001: transport failures map to friendly copy before any raw message
+  // (or raw `message`/`details` field) can reach the user.
+  if (looksLikeNetworkFailure(error)) {
+    return NETWORK_ERROR_MESSAGE;
+  }
+
   if (error instanceof Error) {
     return error.message.trim() === '' ? fallback : error.message;
   }
@@ -159,16 +165,53 @@ export function getFieldError(
   return messages && messages.length > 0 ? messages[0] : null;
 }
 
+/**
+ * Friendly copy for transport-level failures (UI-001). Raw engine strings
+ * like "TypeError: Failed to fetch" never reach the user; this sentence is
+ * shown instead so the banner explains what to do next.
+ */
+export const NETWORK_ERROR_MESSAGE =
+  "We couldn't reach the server. Check your internet connection and try again.";
+
+/** Raw engine substrings that identify a transport-level failure. */
+const NETWORK_FAILURE_PATTERNS = [
+  'failed to fetch',
+  'fetch failed',
+  'networkerror',
+  'network error',
+  'network request failed',
+  'load failed',
+  'err_connection',
+  'econnrefused',
+  'etimedout',
+];
+
+/**
+ * Inspects an error's raw shape for transport-level failure markers.
+ * Deliberately independent of `getErrorMessage` (which delegates to this for
+ * its friendly-copy mapping) to avoid circular derivation.
+ */
+function looksLikeNetworkFailure(error: unknown): boolean {
+  let raw = '';
+
+  if (error instanceof Error) {
+    raw = `${error.name} ${error.message}`;
+  } else if (typeof error === 'string') {
+    raw = error;
+  } else if (isRecord(error)) {
+    raw = [readString(error, 'message'), readString(error, 'details'), readString(error, 'name')]
+      .filter(Boolean)
+      .join(' ');
+  }
+
+  const lowered = raw.toLowerCase();
+
+  return NETWORK_FAILURE_PATTERNS.some((pattern) => lowered.includes(pattern));
+}
+
 /** Network/offline detection, used to show a "check your connection" banner. */
 export function isNetworkError(error: unknown): boolean {
-  const message = getErrorMessage(error, '').toLowerCase();
-
-  return (
-    message.includes('failed to fetch') ||
-    message.includes('networkerror') ||
-    message.includes('network request failed') ||
-    message.includes('load failed')
-  );
+  return looksLikeNetworkFailure(error);
 }
 
 /**

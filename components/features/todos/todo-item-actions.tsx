@@ -125,7 +125,7 @@ export function TodoItemActions({
             type="button"
             role="menuitem"
             onClick={() => runAction(onDelete)}
-            className={cn(MENU_ITEM_CLASSES, 'text-red-600 hover:bg-red-50')}
+            className={cn(MENU_ITEM_CLASSES, 'text-danger-600 hover:bg-danger-50')}
           >
             <Trash2 className="size-4 shrink-0" aria-hidden="true" />
             Delete

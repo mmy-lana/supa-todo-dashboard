@@ -11,25 +11,140 @@
 
 @theme {
   /* ------------------------------------------------------------------ */
-  /* Priority accent tokens (spec §Plan Step 2.1)                        */
+  /* Closed palette.                                                     */
+  /*                                                                     */
+  /* `--color-*: initial` deletes Tailwind's default palette so that no   */
+  /* utility can fall back to an unnamed stock hue. Every colour in this  */
+  /* application resolves to one of five hand-tuned ramps below, and      */
+  /* `scripts/check-palette.mjs` fails the build if a stock family or a   */
+  /* raw hex value leaks back into a component.                           */
+  /*                                                                     */
+  /* Ramps:                                                               */
+  /*   ink    — cool graphite neutral (every surface, border and text)    */
+  /*   iris   — the single interactive accent (focus, primary, links)     */
+  /*   moss   — completion / success                                      */
+  /*   warn   — medium priority, caution                                   */
+  /*   flame  — high priority, escalation                                  */
+  /*   danger — urgent priority, destructive actions, validation errors    */
   /* ------------------------------------------------------------------ */
-  --color-priority-low: #64748b;
-  --color-priority-medium: #f59e0b;
-  --color-priority-high: #f97316;
-  --color-priority-urgent: #e11d48;
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-inherit: inherit;
+
+  /* ink — cool graphite. Luminance-ordered so steps read as depth. */
+  --color-ink-50: #f7f8fa;
+  --color-ink-100: #eef0f4;
+  --color-ink-200: #dfe3ea;
+  --color-ink-300: #c4cbd6;
+  --color-ink-400: #98a2b3;
+  --color-ink-500: #6b7688;
+  --color-ink-600: #505a6b;
+  --color-ink-700: #3b4453;
+  --color-ink-800: #272e3a;
+  --color-ink-900: #161b24;
+  --color-ink-950: #0b0e14;
+
+  /* iris — periwinkle accent. 600 is the darkest step still usable on
+     ink-100 tints; 500 is the lightest that carries white text. */
+  --color-iris-50: #eef0fd;
+  --color-iris-100: #dfe2fb;
+  --color-iris-200: #c2c7f6;
+  --color-iris-300: #9ba2ee;
+  --color-iris-400: #767ee0;
+  --color-iris-500: #545ccb;
+  --color-iris-600: #414aa8;
+  --color-iris-700: #333a86;
+  --color-iris-800: #262c65;
+  --color-iris-900: #1a1f47;
+  --color-iris-950: #0f1229;
+
+  /* moss — green with a cool bias, so it separates from warn/flame. */
+  --color-moss-50: #eef7f1;
+  --color-moss-100: #d9eede;
+  --color-moss-200: #b3ddc0;
+  --color-moss-300: #84c79a;
+  --color-moss-400: #52ab72;
+  --color-moss-500: #2f8a52;
+  --color-moss-600: #1e6b3d;
+  --color-moss-700: #185431;
+  --color-moss-800: #123f26;
+  --color-moss-900: #0d2b1a;
+  --color-moss-950: #07150d;
+
+  /* warn — ochre. 500 is border-only; 600/700 carry text. */
+  --color-warn-50: #fdf6e7;
+  --color-warn-100: #faedd0;
+  --color-warn-200: #f3d79c;
+  --color-warn-300: #e8ba61;
+  --color-warn-400: #d99a2e;
+  --color-warn-500: #a86f12;
+  --color-warn-600: #8a5a0d;
+  --color-warn-700: #6b450a;
+  --color-warn-800: #4e3208;
+  --color-warn-900: #352106;
+  --color-warn-950: #1d1203;
+
+  /* flame — burnt orange, the step between warn and danger. */
+  --color-flame-50: #fdefe6;
+  --color-flame-100: #fbdcc8;
+  --color-flame-200: #f5b998;
+  --color-flame-300: #eb8f5c;
+  --color-flame-400: #d96b2f;
+  --color-flame-500: #b8501c;
+  --color-flame-600: #984016;
+  --color-flame-700: #7a3212;
+  --color-flame-800: #5a250e;
+  --color-flame-900: #3d190a;
+  --color-flame-950: #1f0c05;
+
+  /* danger — crimson, shared by urgent priority and destructive actions. */
+  --color-danger-50: #fdeceb;
+  --color-danger-100: #fad7d4;
+  --color-danger-200: #f2aeaa;
+  --color-danger-300: #e57f79;
+  --color-danger-400: #d1544d;
+  --color-danger-500: #a8231c;
+  --color-danger-600: #8b1a15;
+  --color-danger-700: #701411;
+  --color-danger-800: #54100d;
+  --color-danger-900: #3a0a08;
+  --color-danger-950: #1f0504;
 
   /* ------------------------------------------------------------------ */
-  /* Neutral semantic tokens                                             */
+  /* Semantic aliases — the names components are supposed to use.        */
   /* ------------------------------------------------------------------ */
-  --color-background: #fafafa;
-  --color-foreground: #18181b;
-  --color-surface: #ffffff;
-  --color-muted: #f4f4f5;
-  --color-muted-foreground: #71717a;
-  --color-border: #e4e4e7;
-  --color-border-strong: #d4d4d8;
-  --color-input: #d4d4d8;
-  --color-ring: #18181b;
+  --color-background: var(--color-ink-50);
+  --color-foreground: var(--color-ink-900);
+  --color-surface: var(--color-white);
+  --color-surface-muted: var(--color-ink-100);
+  --color-muted: var(--color-ink-100);
+  --color-muted-foreground: var(--color-ink-600);
+  --color-subtle-foreground: var(--color-ink-500);
+  --color-border: var(--color-ink-200);
+  /* Control boundaries carry a 3:1 non-text requirement — ink-200 does not
+     clear it, ink-500 does (4.59:1 on white). */
+  --color-border-strong: var(--color-ink-500);
+  --color-input: var(--color-ink-500);
+  --color-accent: var(--color-iris-600);
+  --color-accent-hover: var(--color-iris-700);
+  --color-accent-foreground: var(--color-white);
+  --color-accent-subtle: var(--color-iris-100);
+  --color-ring: var(--color-iris-600);
+  --color-success: var(--color-moss-600);
+  --color-success-subtle: var(--color-moss-100);
+  --color-danger: var(--color-danger-600);
+  --color-danger-subtle: var(--color-danger-50);
+
+  /* Priority scale — one step per level, monotonic in perceived urgency.
+     Hues are paired with a text label everywhere, so colour is never the
+     only cue (WCAG 1.4.1). */
+  --color-priority-low: var(--color-ink-500);
+  --color-priority-medium: var(--color-warn-500);
+  --color-priority-high: var(--color-flame-600);
+  --color-priority-urgent: var(--color-danger-500);
 
   /* ------------------------------------------------------------------ */
   /* Typography                                                          */
@@ -139,7 +254,7 @@
   }
 
   ::selection {
-    background-color: #e4e4e7;
+    background-color: var(--color-iris-100);
     color: var(--color-foreground);
   }
 

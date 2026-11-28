@@ -26,7 +26,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     'border border-input bg-surface text-foreground hover:bg-muted active:bg-border-strong/40',
   ghost: 'border border-transparent text-foreground hover:bg-muted active:bg-border-strong/40',
   danger:
-    'bg-red-600 text-white hover:bg-red-500 active:bg-red-700 border border-transparent',
+    'bg-danger-600 text-white hover:bg-danger-500 active:bg-danger-700 border border-transparent',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

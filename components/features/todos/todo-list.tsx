@@ -16,11 +16,14 @@ import type { TodoFilterParams, TodoWithCategory } from '@/lib/types/domain';
  * State precedence (each state is mutually exclusive, so the user never sees
  * two competing messages):
  *
- *   1. `isLoading` with no rows   -> skeleton rows
- *   2. `error` with no rows       -> blocking error + retry
- *   3. zero tasks overall         -> first-run empty state
- *   4. zero tasks after filtering -> filtered-empty state + reset
- *   5. rows                       -> task items
+ *   1. `isLoading` with no rows    -> skeleton rows
+ *   2. zero rows after filtering   -> filtered-empty state + reset
+ *      (only when tasks exist — `totalCount > 0`; this branch deliberately
+ *      wins over any `error`: the loaded data is intact and a filter that
+ *      excludes every row is not a load failure — BUG-001)
+ *   3. `error` with no rows        -> blocking error + retry
+ *   4. zero tasks overall          -> first-run empty state
+ *   5. rows                        -> task items
  */
 
 export interface TodoListProps {
@@ -32,7 +35,7 @@ export interface TodoListProps {
   filters: TodoFilterParams;
   /** Initial server-side load still in flight. */
   isLoading?: boolean;
-  /** Load/sync failure message, or `null`. */
+  /** Task-load/sync failure message (tasks subsystem only), or `null`. */
   error?: string | null;
   /** Re-runs the failed load. */
   onRetry: () => void;
@@ -100,6 +103,19 @@ export function TodoList({
 }: TodoListProps) {
   if (isLoading && todos.length === 0) {
     return <TodoListSkeleton rows={5} />;
+  }
+
+  // BUG-001: when tasks exist (`totalCount > 0`) but the active filters exclude
+  // every row, the filtered-empty state must win over any error — the loaded
+  // data is intact, so surfacing a load failure here would both hide the
+  // one-click "Reset filters" affordance and misreport what went wrong.
+  if (todos.length === 0 && totalCount > 0 && hasActiveFilters(filters)) {
+    return (
+      <EmptyFilteredState
+        onResetFilters={onResetFilters}
+        activeSummary={describeFilters(filters)}
+      />
+    );
   }
 
   if (error !== null && todos.length === 0) {

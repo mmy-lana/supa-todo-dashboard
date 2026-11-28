@@ -26,7 +26,7 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase/config';
 export type BrowserSupabaseClient = ReturnType<typeof createClient<Database>>;
 
 declare global {
-  // eslint-disable-next-line no-var -- intentional augmentation of the browser global
+  // intentional augmentation of the browser global (the singleton survives HMR)
   var __supabaseClientSingleton: BrowserSupabaseClient | undefined;
 }
 

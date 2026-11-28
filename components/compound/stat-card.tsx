@@ -17,11 +17,11 @@ import { type TodoStats } from '@/lib/types/domain';
 export type StatCardTone = 'neutral' | 'info' | 'success' | 'danger' | 'warning';
 
 const TONE_STYLES: Record<StatCardTone, { icon: string; value: string }> = {
-  neutral: { icon: 'bg-zinc-100 text-zinc-600', value: 'text-foreground' },
-  info: { icon: 'bg-sky-100 text-sky-600', value: 'text-foreground' },
-  success: { icon: 'bg-emerald-100 text-emerald-600', value: 'text-foreground' },
-  danger: { icon: 'bg-red-100 text-red-600', value: 'text-foreground' },
-  warning: { icon: 'bg-amber-100 text-amber-600', value: 'text-foreground' },
+  neutral: { icon: 'bg-ink-100 text-ink-600', value: 'text-foreground' },
+  info: { icon: 'bg-iris-100 text-iris-600', value: 'text-foreground' },
+  success: { icon: 'bg-moss-100 text-moss-600', value: 'text-foreground' },
+  danger: { icon: 'bg-danger-100 text-danger-600', value: 'text-foreground' },
+  warning: { icon: 'bg-warn-100 text-warn-600', value: 'text-foreground' },
 };
 
 export interface StatCardProps {

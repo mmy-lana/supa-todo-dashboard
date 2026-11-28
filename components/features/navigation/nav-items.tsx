@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
 import { LayoutDashboard, Settings, Tags } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 

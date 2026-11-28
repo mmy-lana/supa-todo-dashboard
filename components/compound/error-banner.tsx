@@ -18,20 +18,20 @@ export type MessageBannerTone = 'error' | 'warning' | 'info' | 'success';
 
 const TONE_STYLES: Record<MessageBannerTone, { container: string; icon: ReactNode }> = {
   error: {
-    container: 'border-red-200 bg-red-50 text-red-800',
-    icon: <CircleAlert className="size-5 shrink-0 text-red-600" aria-hidden="true" />,
+    container: 'border-danger-200 bg-danger-50 text-danger-800',
+    icon: <CircleAlert className="size-5 shrink-0 text-danger-600" aria-hidden="true" />,
   },
   warning: {
-    container: 'border-amber-200 bg-amber-50 text-amber-900',
-    icon: <TriangleAlert className="size-5 shrink-0 text-amber-600" aria-hidden="true" />,
+    container: 'border-warn-200 bg-warn-50 text-warn-900',
+    icon: <TriangleAlert className="size-5 shrink-0 text-warn-600" aria-hidden="true" />,
   },
   info: {
-    container: 'border-sky-200 bg-sky-50 text-sky-900',
-    icon: <Info className="size-5 shrink-0 text-sky-600" aria-hidden="true" />,
+    container: 'border-iris-200 bg-iris-50 text-iris-900',
+    icon: <Info className="size-5 shrink-0 text-iris-600" aria-hidden="true" />,
   },
   success: {
-    container: 'border-emerald-200 bg-emerald-50 text-emerald-900',
-    icon: <CircleCheck className="size-5 shrink-0 text-emerald-600" aria-hidden="true" />,
+    container: 'border-moss-200 bg-moss-50 text-moss-900',
+    icon: <CircleCheck className="size-5 shrink-0 text-moss-600" aria-hidden="true" />,
   },
 };
 

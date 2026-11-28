@@ -151,18 +151,22 @@ export const CategoryInputSchema = z.object({
   color_hex: hexColorSchema,
 });
 
-/** Curated palette offered by the category editor. */
+/**
+ * Curated palette offered by the category editor.
+ *
+ * Every swatch is drawn from this project's own ramps (ink → iris → moss →
+ * warn → flame → danger) rather than an imported brand scale, and each of the
+ * six reaches at least 4.2:1 against the white surface, so a 12px swatch is a
+ * usable non-text indicator (WCAG 1.4.11). Order runs cool → urgent so the
+ * swatch row itself reads as a scale.
+ */
 export const CATEGORY_COLOR_PRESETS = [
-  '#64748b',
-  '#0ea5e9',
-  '#6366f1',
-  '#8b5cf6',
-  '#ec4899',
-  '#e11d48',
-  '#f97316',
-  '#f59e0b',
-  '#22c55e',
-  '#14b8a6',
+  '#6b7688', // ink-500   4.59:1
+  '#545ccb', // iris-500  5.57:1
+  '#1e6b3d', // moss-600  6.51:1
+  '#a86f12', // warn-500  4.24:1
+  '#b8501c', // flame-500 5.00:1
+  '#a8231c', // danger-500 7.19:1
 ] as const;
 
 /* -------------------------------------------------------------------------- */

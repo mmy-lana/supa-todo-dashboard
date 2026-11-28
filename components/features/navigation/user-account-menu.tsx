@@ -141,6 +141,16 @@ export function UserAccountMenu({
 
   const isCompact = variant === 'compact';
 
+  /**
+   * WCAG 2.5.3 (label in name): every on-screen text token of the trigger —
+   * avatar initials (rendered as plain text), display name, and the email
+   * line — must appear inside the accessible name, in order. Keep this in
+   * sync with the trigger's visible content below.
+   */
+  const triggerAccessibleLabel = isCompact
+    ? `${getInitials(profile)} — account menu`
+    : `${getInitials(profile)} ${displayName}${profile.full_name ? `, ${profile.email}` : ''} — account menu`;
+
   return (
     <div ref={containerRef} className={cn('relative', className)}>
       <button
@@ -149,13 +159,18 @@ export function UserAccountMenu({
         onClick={() => setOpen((current) => !current)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`Account menu for ${displayName}`}
+        aria-label={triggerAccessibleLabel}
         className={cn(
           'flex cursor-pointer items-center gap-2.5 rounded-lg text-left transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
           isCompact ? 'size-11 justify-center p-1' : 'w-full min-h-11 px-2 py-1.5'
         )}
       >
-        <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-foreground text-xs font-semibold text-background">
+        {/* Decorative avatar (initials/image) — identity is carried by the
+            accessible name and the adjacent visible text. */}
+        <span
+          aria-hidden="true"
+          className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-foreground text-xs font-semibold text-background"
+        >
           {profile.avatar_url && !avatarFailed && isSecureHttpsUrl(profile.avatar_url) ? (
             <Image
               src={profile.avatar_url}
@@ -168,12 +183,15 @@ export function UserAccountMenu({
           ) : (
             getInitials(profile)
           )}
-        </span>
+        </span>{' '}
+        {/* Whitespace text nodes keep the visible label parts ("ST" / name /
+            email) as separate words — axe's label-in-name check (and screen
+            readers) tokenize exactly what the DOM text nodes contain. */}
         {!isCompact ? (
           <>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-medium text-foreground">
-                {displayName}
+                {displayName}{' '}
               </span>
               {profile.full_name ? (
                 <span className="block truncate text-xs text-muted-foreground">
@@ -212,7 +230,7 @@ export function UserAccountMenu({
           <div className="my-1 h-px bg-border" role="separator" />
 
           {error ? (
-            <p role="alert" className="px-2.5 py-1.5 text-xs font-medium text-red-600">
+            <p role="alert" className="px-2.5 py-1.5 text-xs font-medium text-danger-600">
               {error}
             </p>
           ) : null}
@@ -289,7 +307,7 @@ export function SignOutButton({ className, onSignedOut }: SignOutButtonProps) {
         Sign out
       </Button>
       {error ? (
-        <p role="alert" className="text-xs font-medium text-red-600">
+        <p role="alert" className="text-xs font-medium text-danger-600">
           {error}
         </p>
       ) : null}

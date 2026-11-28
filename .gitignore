@@ -11,3 +11,6 @@ setup.sh
 *.tsbuildinfo
 audit.md
 repomix-output.xml
+test-results
+playwright-report
+blob-report

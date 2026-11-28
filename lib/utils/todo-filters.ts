@@ -62,14 +62,15 @@ function matchesSearch(todo: TodoWithCategory, query: string): boolean {
 /**
  * Applies status/category/priority/search filters, then sorts the result.
  *
+ * Pure: no clock is read here. Overdue counting takes an explicit `now`
+ * (`countOverdueTodos`), so this pipeline stays deterministic without one.
+ *
  * @param todos   - the full task list held in state.
  * @param filters - the active filter + sort parameters.
- * @param now     - injectable clock (keeps overdue filtering deterministic).
  */
 export function applyTodoFilters(
   todos: readonly TodoWithCategory[],
-  filters: TodoFilterParams,
-  now: Date = new Date()
+  filters: TodoFilterParams
 ): TodoWithCategory[] {
   const query = filters.searchQuery.trim().toLowerCase();
 

@@ -31,44 +31,44 @@ const VARIANT_BASE: Record<BadgeVariant, string> = {
 /** Predefined tones using the priority accent tokens. */
 const TONE_CLASSES: Record<BadgeTone, Record<BadgeVariant, string>> = {
   neutral: {
-    solid: 'bg-zinc-200 text-zinc-700 border-transparent',
-    subtle: 'bg-zinc-100 text-zinc-600 border-transparent',
-    outline: 'bg-surface text-zinc-600 border-zinc-300',
+    solid: 'bg-ink-500 text-white border-transparent',
+    subtle: 'bg-ink-100 text-ink-700 border-transparent',
+    outline: 'bg-surface text-ink-700 border-ink-400',
   },
   low: {
-    solid: 'bg-priority-low text-white border-transparent',
-    subtle: 'bg-priority-low/10 text-zinc-600 border-transparent',
-    outline: 'bg-surface text-priority-low border-priority-low',
+    solid: 'bg-ink-500 text-white border-transparent',
+    subtle: 'bg-ink-100 text-ink-700 border-transparent',
+    outline: 'bg-surface text-ink-700 border-ink-400',
   },
   medium: {
-    solid: 'bg-priority-medium text-zinc-950 border-transparent',
-    subtle: 'bg-priority-medium/15 text-amber-700 border-transparent',
-    outline: 'bg-surface text-amber-700 border-amber-300',
+    solid: 'bg-warn-400 text-ink-950 border-transparent',
+    subtle: 'bg-warn-100 text-warn-700 border-transparent',
+    outline: 'bg-surface text-warn-700 border-warn-400',
   },
   high: {
-    solid: 'bg-priority-high text-zinc-950 border-transparent',
-    subtle: 'bg-priority-high/15 text-orange-700 border-transparent',
-    outline: 'bg-surface text-orange-700 border-orange-300',
+    solid: 'bg-flame-500 text-white border-transparent',
+    subtle: 'bg-flame-100 text-flame-700 border-transparent',
+    outline: 'bg-surface text-flame-700 border-flame-400',
   },
   urgent: {
-    solid: 'bg-priority-urgent text-white border-transparent',
-    subtle: 'bg-priority-urgent/10 text-rose-700 border-transparent',
-    outline: 'bg-surface text-rose-700 border-rose-300',
+    solid: 'bg-danger-500 text-white border-transparent',
+    subtle: 'bg-danger-100 text-danger-700 border-transparent',
+    outline: 'bg-surface text-danger-700 border-danger-400',
   },
   success: {
-    solid: 'bg-emerald-500 text-white border-transparent',
-    subtle: 'bg-emerald-500/10 text-emerald-700 border-transparent',
-    outline: 'bg-surface text-emerald-700 border-emerald-300',
+    solid: 'bg-moss-600 text-white border-transparent',
+    subtle: 'bg-moss-100 text-moss-700 border-transparent',
+    outline: 'bg-surface text-moss-700 border-moss-400',
   },
   danger: {
-    solid: 'bg-red-600 text-white border-transparent',
-    subtle: 'bg-red-500/10 text-red-700 border-transparent',
-    outline: 'bg-surface text-red-700 border-red-300',
+    solid: 'bg-danger-600 text-white border-transparent',
+    subtle: 'bg-danger-50 text-danger-700 border-transparent',
+    outline: 'bg-surface text-danger-700 border-danger-400',
   },
   info: {
-    solid: 'bg-sky-500 text-white border-transparent',
-    subtle: 'bg-sky-500/10 text-sky-700 border-transparent',
-    outline: 'bg-surface text-sky-700 border-sky-300',
+    solid: 'bg-iris-500 text-white border-transparent',
+    subtle: 'bg-iris-100 text-iris-700 border-transparent',
+    outline: 'bg-surface text-iris-700 border-iris-400',
   },
 };
 
@@ -124,8 +124,8 @@ export function getRelativeLuminance(hex: string): number {
  * Picks a readable text color for a given background: white for dark tones,
  * near-black for light tones (WCAG contrast threshold ≈ 4.5:1).
  */
-export function getContrastingTextColor(backgroundHex: string): '#ffffff' | '#18181b' {
-  return getRelativeLuminance(backgroundHex) > 0.179 ? '#18181b' : '#ffffff';
+export function getContrastingTextColor(backgroundHex: string): '#ffffff' | '#161b24' {
+  return getRelativeLuminance(backgroundHex) > 0.179 ? '#161b24' : '#ffffff';
 }
 
 /** Appends an 10% alpha to a 3- or 6-digit hex for tinted backgrounds. */

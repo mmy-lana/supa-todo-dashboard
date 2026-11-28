@@ -215,7 +215,7 @@ export const TodoQuickCreate = forwardRef<TodoQuickCreateHandle, TodoQuickCreate
       </div>
 
       {error ? (
-        <p role="alert" className="mt-2 px-1 text-sm font-medium text-red-600">
+        <p role="alert" className="mt-2 px-1 text-sm font-medium text-danger-600">
           {error}
         </p>
       ) : null}

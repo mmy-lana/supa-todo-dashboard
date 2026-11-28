@@ -57,7 +57,10 @@ export function TodoItem({
       data-todo-id={todo.id}
       className={cn(
         'group relative rounded-xl border border-border bg-surface transition-colors hover:border-border-strong focus-within:border-border-strong',
-        completed && 'opacity-70',
+        // No `opacity` here on purpose: dimming the whole row also dims the
+        // badge text inside it, which drops ink-700-on-ink-100 from 8.61:1 to
+        // below the 4.5:1 threshold (axe `color-contrast`). The completed cue
+        // is the strikethrough plus the muted title colour instead.
         className
       )}
     >
@@ -73,17 +76,25 @@ export function TodoItem({
         </div>
 
         {/* Title block — click opens details (Row 1 center + Row 2 badges) */}
+        {/* The accessible name is built from the visible content plus a
+            visually-hidden verb, so it stays a superset of what is on screen
+            (WCAG 2.5.3 / axe `label-content-name-mismatch`). */}
         <button
           type="button"
           onClick={() => onOpenDetails(todo.id)}
           disabled={disabled}
-          aria-label={`Open details for "${todo.title}"`}
           className="min-w-0 flex-1 rounded-md py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
+          <span className="sr-only">Open details for</span>
+          {/* UI-002: `title` tooltip so a truncated title reveals its full
+              text inline (the details sheet remains the full-text path). */}
           <span
+            title={todo.title}
             className={cn(
-              'block max-w-[200px] truncate text-sm font-medium text-foreground sm:max-w-md',
-              completed && 'line-through decoration-zinc-400 decoration-2'
+              'block max-w-[200px] truncate text-sm font-medium sm:max-w-md',
+              completed
+                ? 'text-muted-foreground line-through decoration-ink-400 decoration-2'
+                : 'text-foreground'
             )}
           >
             {todo.title}

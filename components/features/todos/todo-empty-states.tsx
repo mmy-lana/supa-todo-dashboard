@@ -134,15 +134,15 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        'flex flex-col items-center justify-center rounded-xl border border-red-200 bg-red-50 px-6 py-10 text-center',
+        'flex flex-col items-center justify-center rounded-xl border border-danger-200 bg-danger-50 px-6 py-10 text-center',
         className
       )}
     >
-      <span className="flex size-12 items-center justify-center rounded-full bg-red-100 text-red-600">
+      <span className="flex size-12 items-center justify-center rounded-full bg-danger-100 text-danger-600">
         <CircleAlert className="size-6" aria-hidden="true" />
       </span>
-      <p className="mt-4 text-base font-semibold text-red-900">{title}</p>
-      <p className="mt-1 max-w-sm text-sm text-red-700">{message}</p>
+      <p className="mt-4 text-base font-semibold text-danger-900">{title}</p>
+      <p className="mt-1 max-w-sm text-sm text-danger-700">{message}</p>
       <div className="mt-5 flex flex-col gap-2 sm:flex-row">
         <Button type="button" variant="outline" onClick={onRetry} isLoading={isRetrying} loadingText="Retrying…">
           Try again

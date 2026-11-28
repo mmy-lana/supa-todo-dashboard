@@ -79,7 +79,9 @@ export function TodoFilterBar({
                   'disabled:cursor-not-allowed disabled:opacity-50',
                   selected
                     ? 'border border-border-strong bg-surface text-foreground shadow-sm'
-                    : 'border border-transparent text-muted-foreground hover:text-foreground'
+                    : /* zinc-600 keeps unselected pills ≥ 4.5:1 on bg-muted
+                         (text-muted-foreground falls just below AA here). */
+                      'border border-transparent text-ink-600 hover:text-foreground'
                 )}
               >
                 {STATUS_LABELS[status]}

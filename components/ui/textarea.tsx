@@ -55,7 +55,7 @@ export function Textarea({
         className={cn(
           'flex min-h-24 w-full resize-y rounded-lg border border-input bg-surface px-3 py-2 text-sm text-foreground shadow-sm transition-colors duration-150',
           'placeholder:text-muted-foreground/70',
-          'aria-invalid:border-red-500 aria-invalid:focus-visible:ring-red-500/40',
+          'aria-invalid:border-danger-500 aria-invalid:focus-visible:ring-danger-500/40',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
           'disabled:cursor-not-allowed disabled:opacity-50',
           className
@@ -63,7 +63,7 @@ export function Textarea({
         {...rest}
       />
       {errorMessage ? (
-        <p id={errorId} role="alert" className="text-sm font-medium text-red-600">
+        <p id={errorId} role="alert" className="text-sm font-medium text-danger-600">
           {errorMessage}
         </p>
       ) : hint ? (

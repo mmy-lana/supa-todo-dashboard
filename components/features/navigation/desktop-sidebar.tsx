@@ -90,7 +90,7 @@ export function DesktopSidebar({
             />
           </div>
           {stats.overdue > 0 ? (
-            <p className="mt-2 text-xs font-medium text-red-600">
+            <p className="mt-2 text-xs font-medium text-danger-600">
               {stats.overdue} overdue {stats.overdue === 1 ? 'task' : 'tasks'}
             </p>
           ) : null}

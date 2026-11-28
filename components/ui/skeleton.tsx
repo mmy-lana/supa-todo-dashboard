@@ -10,14 +10,14 @@ import { cn } from '@/lib/utils/cn';
  * so callers can mirror the exact layout they are replacing.
  */
 
-export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {}
+export type SkeletonProps = HTMLAttributes<HTMLDivElement>;
 
 export function Skeleton({ className, ...rest }: SkeletonProps) {
   return (
     <div
       aria-hidden="true"
       data-skeleton=""
-      className={cn('animate-pulse rounded-md bg-zinc-200/80', className)}
+      className={cn('animate-pulse rounded-md bg-ink-200/80', className)}
       {...rest}
     />
   );

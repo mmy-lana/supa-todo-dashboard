@@ -212,7 +212,7 @@ export function TodoDetailsSheet({
             onClick={() => setConfirmingDelete(true)}
             disabled={isSaving || isDeleting}
             aria-label="Delete task"
-            className="text-red-600 hover:bg-red-50 hover:text-red-700"
+            className="text-danger-600 hover:bg-danger-50 hover:text-danger-700"
           >
             <Trash2 className="size-4" aria-hidden="true" />
           </Button>
@@ -345,9 +345,9 @@ export function TodoDetailsSheet({
 
             {/* Inline destructive confirm */}
             {confirmingDelete ? (
-              <div className="rounded-lg border border-red-200 bg-red-50 p-4">
-                <p className="text-sm font-semibold text-red-800">Delete this task?</p>
-                <p className="mt-1 text-sm text-red-700">
+              <div className="rounded-lg border border-danger-200 bg-danger-50 p-4">
+                <p className="text-sm font-semibold text-danger-800">Delete this task?</p>
+                <p className="mt-1 text-sm text-danger-700">
                   “{todo.title}” will be permanently removed. This action cannot be undone.
                 </p>
                 <div className="mt-3 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
